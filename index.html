@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPal | Pet Care, Vet Discovery & Wellness Shop</title>
+  <meta name="description" content="Better care for every paw. Thoughtful pet wellness shop, local vet discovery, and interactive health tracking." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: 'rgb(var(--alabaster) / <alpha-value>)', cream: 'rgb(var(--cream) / <alpha-value>)', sand: 'rgb(var(--sand) / <alpha-value>)',
+            ink: 'rgb(var(--ink) / <alpha-value>)', slate: 'rgb(var(--slate) / <alpha-value>)', borderline: 'rgb(var(--borderline) / <alpha-value>)',
+            emerald: { deep: 'rgb(var(--emerald-deep) / <alpha-value>)', hover: 'rgb(var(--emerald-hover) / <alpha-value>)', mint: 'rgb(var(--emerald-mint) / <alpha-value>)', soft: 'rgb(var(--emerald-soft) / <alpha-value>)' },
+            coral: { DEFAULT: 'rgb(var(--coral) / <alpha-value>)', soft: 'rgb(var(--coral-soft) / <alpha-value>)' },
+            sky: { muted: 'rgb(var(--sky-muted) / <alpha-value>)', soft: 'rgb(var(--sky-soft) / <alpha-value>)' },
+            marigold: { DEFAULT: 'rgb(var(--marigold) / <alpha-value>)', soft: 'rgb(var(--marigold-soft) / <alpha-value>)' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.5rem',
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -8px rgba(0,0,0,0.35)',
+            'float': '0 20px 44px -12px rgba(0,0,0,0.5)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Eye-Friendly Editorial Styling */
+    :root {
+      color-scheme: dark;
+      --alabaster: 18 26 22; --cream: 25 35 30; --sand: 36 48 41;
+      --ink: 228 236 231; --slate: 157 174 165; --borderline: 42 55 49;
+      --emerald-deep: 92 192 143; --emerald-hover: 125 211 168; --emerald-mint: 31 61 48; --emerald-soft: 23 40 32;
+      --coral: 235 138 111; --coral-soft: 59 36 30;
+      --sky-muted: 134 191 194; --sky-soft: 23 42 43;
+      --marigold: 242 166 94; --marigold-soft: 58 43 25;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Sections that stay dark-on-dark (footer, Care+ banner) */
+    .keep-dark { --ink: 10 15 12; --alabaster: 228 236 231; --emerald-mint: 183 228 199; }
+
+    body {
+      background-color: rgb(var(--alabaster));
+      color: rgb(var(--ink));
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgb(var(--alabaster));
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(var(--sand));
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgb(var(--emerald-deep));
+    }
+
+    /* Nohma-Style Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .reveal-delay-1 { transition-delay: 90ms; }
+    .reveal-delay-2 { transition-delay: 180ms; }
+    .reveal-delay-3 { transition-delay: 270ms; }
+
+    /* Parallax Elements */
+    .parallax-layer {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* Marquee Animation */
+    @keyframes marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Gentle Floating Badge Animation */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+    .float-slow-alt {
+      animation: gentleFloat 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Pill Button Tactile Hover */
+    .btn-pill {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+    .btn-pill:hover {
+      transform: translateY(-2px);
+    }
+    .btn-pill:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Image Zoom on Card Hover */
+    .editorial-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-card:hover img {
+      transform: scale(1.045);
+    }
+
+    /* View Transitions */
+    .page-view {
+      display: none;
+      animation: viewFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Details FAQ Accordion */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary .faq-chevron {
+      transform: rotate(45deg);
+    }
+
+    /* ---- Dark-mode polish & consistency ---- */
+    img { filter: brightness(0.9) saturate(0.95); }
+    input, select, textarea { color: rgb(var(--ink)); }
+    ::placeholder { color: rgb(var(--slate) / 0.6); }
+    :focus-visible { outline: 2px solid rgb(var(--emerald-deep)); outline-offset: 3px; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgb(var(--emerald-deep) / 0.2); }
+    #cart-backdrop, #checkout-modal, #booking-modal, #pet-modal, #record-modal { background-color: rgb(4 7 5 / 0.7) !important; }
+    .editorial-card { transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s ease; }
+    .editorial-card:hover { transform: translateY(-4px); border-color: rgb(var(--emerald-deep) / 0.45); }
+    .nav-link, .shop-chip, .service-chip { transition: background-color .3s var(--ease), color .2s ease, transform .2s var(--ease); }
+    .shop-chip:active, .service-chip:active, .nav-link:active { transform: scale(0.95); }
+
+    /* ---- Motion ---- */
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes bump { 0%,100% { transform: scale(1); } 40% { transform: scale(1.35); } }
+    @keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    .hero-in > * { animation: rise .8s var(--ease) both; }
+    .hero-in > *:nth-child(2) { animation-delay: .1s; } .hero-in > *:nth-child(3) { animation-delay: .2s; }
+    .hero-in > *:nth-child(4) { animation-delay: .3s; } .hero-in > *:nth-child(5) { animation-delay: .4s; }
+    .card-in > * { animation: rise .6s var(--ease) both; }
+    .card-in > *:nth-child(2) { animation-delay: .07s; } .card-in > *:nth-child(3) { animation-delay: .14s; }
+    .card-in > *:nth-child(4) { animation-delay: .21s; } .card-in > *:nth-child(5) { animation-delay: .28s; }
+    .card-in > *:nth-child(6) { animation-delay: .35s; }
+    .flex[id$="-modal"] > div { animation: pop .4s var(--ease) both; }
+    #cart-items-container > div { animation: slideIn .4s var(--ease) both; }
+    #tracker-workspace > div, #tracker-pet-list > * { animation: rise .45s var(--ease) both; }
+    details[open] > p { animation: rise .35s var(--ease) both; }
+    .bump { animation: bump .45s var(--ease); }
+    .blur-3xl { animation: glow 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Nav labels never wrap */
+    .nav-link, .btn-pill { white-space: nowrap; flex-shrink: 0; }
+    /* Christmas snow */
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+  </style>
+</head>
+<body class="selection:bg-emerald-mint selection:text-ink">
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="sticky top-0 z-40 w-full bg-alabaster/85 backdrop-blur-md border-b border-borderline transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-10 h-10 rounded-full bg-emerald-deep text-alabaster flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+          🐾
+        </span>
+        <span class="font-display font-extrabold text-2xl tracking-tight text-ink">
+          paw<span class="text-emerald-deep">pal</span>
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1 bg-cream/80 p-1.5 rounded-full border border-borderline">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all bg-ink text-alabaster">Home</button>
+        <button data-nav="shop" onclick="navigateTo('shop')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate hover:text-ink transition-all flex items-center gap-1.5">
+          Wellness Shop
+          <span class="w-2 h-2 rounded-full bg-coral"></span>
+        </button>
+        <button data-nav="vets" onclick="navigateTo('vets')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate hover:text-ink transition-all">Find a Vet</button>
+        <button data-nav="services" onclick="navigateTo('services')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate hover:text-ink transition-all">Services</button>
+        <button data-nav="tracker" onclick="navigateTo('tracker')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate hover:text-ink transition-all">Health Tracker</button>
+        <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate hover:text-ink transition-all">About</button>
+      </nav>
+
+      <!-- Right Actions: Cart Drawer & Pet Profile -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Cart Trigger -->
+        <button onclick="toggleCart(true)" aria-label="Open shopping cart" class="btn-pill relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream hover:bg-sand border border-borderline text-ink text-sm font-semibold">
+          <svg class="w-4 h-4 text-emerald-deep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-coral text-white">0</span>
+        </button>
+
+        <!-- My Pet Profile CTA -->
+        <button onclick="navigateTo('tracker')" class="btn-pill hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster text-sm font-semibold shadow-sm">
+          <span>My Pet Profile</span>
+          <span class="text-xs opacity-90">↗</span>
+        </button>
+
+        <button onclick="navigateTo('auth')" class="btn-pill hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink hover:bg-emerald-deep text-alabaster text-sm font-semibold">Sign Up / Log In</button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="xl:hidden w-11 h-11 rounded-full bg-cream border border-borderline flex items-center justify-center text-ink">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden bg-alabaster border-b border-borderline px-4 pt-2 pb-6 space-y-1.5">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-semibold bg-ink text-alabaster">Home</button>
+      <button data-nav="shop" onclick="navigateTo('shop'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate hover:bg-cream flex items-center justify-between">
+        <span>Wellness Shop</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-coral-soft text-coral">New</span>
+      </button>
+      <button data-nav="vets" onclick="navigateTo('vets'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate hover:bg-cream">Find a Vet</button>
+      <button data-nav="services" onclick="navigateTo('services'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate hover:bg-cream">Pet Services</button>
+      <button data-nav="tracker" onclick="navigateTo('tracker'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate hover:bg-cream">Health Tracker</button>
+      <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate hover:bg-cream">About Us</button>
+      <button data-nav="auth" onclick="navigateTo('auth'); toggleMobileMenu(false)" class="nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-semibold text-emerald-deep hover:bg-cream">Sign Up / Log In</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME (NOHMA-INSPIRED PARALLAX EDITORIAL SHOWCASE)             -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="page-view active">
+    
+    <!-- Editorial Hero Section with Multi-Layer Parallax -->
+    <section class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+      <!-- Soft Ambient Organic Blobs (Parallax Background Layer) -->
+      <div data-parallax="0.14" class="parallax-layer pointer-events-none absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-emerald-mint/55 blur-3xl"></div>
+      <div data-parallax="-0.12" class="parallax-layer pointer-events-none absolute top-1/2 -left-32 w-[380px] h-[380px] rounded-full bg-marigold-soft/80 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Left Editorial Typography Column -->
+          <div class="lg:col-span-6 space-y-7 hero-in">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cream border border-borderline text-xs font-bold tracking-wider uppercase text-ink">
+              <span class="w-2 h-2 rounded-full bg-emerald-deep animate-pulse"></span>
+              <span>Your Pet's Care, All in One Place</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-[4.25rem] font-extrabold leading-[1.06] text-ink">
+              Better care for <br />
+              every <span class="relative inline-block text-emerald-deep">
+                paw.
+                <svg class="absolute -bottom-2 left-0 w-full h-3 text-marigold" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
+                  <path d="M2 9.5C55 2.5 145 2.5 198 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate leading-relaxed max-w-xl">
+              From vet-formulated daily wellness essentials to trusted local clinics and smart health tracking—PawPal makes looking after your best friend effortless.
+            </p>
+
+            <!-- Primary & Secondary Pill CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <button onclick="navigateTo('shop')" class="btn-pill px-7 py-4 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-semibold text-base shadow-soft flex items-center gap-2.5">
+                <span>Shop Wellness Essentials</span>
+                <span>→</span>
+              </button>
+              <button onclick="navigateTo('tracker')" class="btn-pill px-7 py-4 rounded-full bg-cream hover:bg-sand text-ink border border-borderline font-semibold text-base flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-emerald-mint text-emerald-deep flex items-center justify-center text-sm font-bold">＋</span>
+                <span>Create Pet Profile</span>
+              </button>
+            </div>
+
+            <!-- Editorial Proof Strip -->
+            <div class="pt-4 flex items-center gap-4 border-t border-borderline/80 max-w-md">
+              <div class="flex -space-x-2.5">
+                <span class="w-10 h-10 rounded-full bg-emerald-mint border-2 border-alabaster flex items-center justify-center text-lg">🐶</span>
+                <span class="w-10 h-10 rounded-full bg-coral-soft border-2 border-alabaster flex items-center justify-center text-lg">🐱</span>
+                <span class="w-10 h-10 rounded-full bg-sky-soft border-2 border-alabaster flex items-center justify-center text-lg">🐰</span>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-ink">Thoughtful tools & clean nutrition</p>
+                <p class="text-xs text-slate">Designed for happier, healthier companions in Metro Manila.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Asymmetrical Parallax Collage -->
+          <div class="lg:col-span-6 relative">
+            <!-- Main Parallax Photo Container -->
+            <div data-parallax="-0.08" class="parallax-layer relative rounded-4xl sm:rounded-5xl overflow-hidden border border-borderline shadow-float bg-cream aspect-[4/4.3]">
+              <img 
+                src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1100&q=85" 
+                alt="Happy golden dog looking warmly at the camera"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Floating Card 1: Upcoming Wellness Check (Parallax Layer) -->
+            <div data-parallax="0.14" class="parallax-layer float-slow hidden sm:flex items-center gap-3.5 absolute -left-6 top-10 bg-alabaster/95 backdrop-blur-md p-4 rounded-3xl border border-borderline shadow-float max-w-[260px]">
+              <div class="w-11 h-11 rounded-2xl bg-coral-soft text-coral flex items-center justify-center text-lg font-bold shrink-0">
+                ♡
+              </div>
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-coral">Up Next</span>
+                <strong class="block text-sm font-bold text-ink truncate">Annual Wellness Check</strong>
+                <span class="block text-xs text-slate">Milo · Fri, 10:30 AM</span>
+              </div>
+              <span class="w-6 h-6 rounded-full bg-emerald-mint text-emerald-deep flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            </div>
+
+            <!-- Floating Card 2: Featured Shop Item Quick Add (Parallax Layer) -->
+            <div data-parallax="-0.16" class="parallax-layer float-slow-alt absolute -bottom-6 right-2 sm:-right-5 bg-alabaster/95 backdrop-blur-md p-4 rounded-3xl border border-borderline shadow-float max-w-[290px]">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-marigold-soft text-ink flex items-center justify-center text-2xl shrink-0">
+                  🏷️
+                </div>
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-mint text-emerald-deep">Bestseller</span>
+                  <h3 class="text-sm font-bold text-ink mt-0.5">Smart NFC Pet Tag</h3>
+                  <p class="text-xs text-slate">₱699 · Links to health profile</p>
+                </div>
+              </div>
+              <button onclick="addToCart('smart-tag')" class="mt-3 w-full py-2 px-4 rounded-full bg-ink hover:bg-emerald-deep text-alabaster text-xs font-semibold transition-colors">
+                + Quick Add to Bag
+              </button>
+            </div>
+
+            <!-- Decorative Geometric Accent -->
+            <div data-parallax="0.2" class="parallax-layer hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-marigold text-ink font-display font-extrabold text-xl shadow-soft absolute -top-5 right-8 rotate-12">
+              ✦
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Trust Strip -->
+    <section class="py-5 bg-cream border-y border-borderline overflow-hidden">
+      <div class="animate-marquee flex items-center gap-12 text-sm font-semibold text-ink">
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-deep"></span> VET-FORMULATED DAILY SUPPLEMENTS</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-coral"></span> SMART NFC HEALTH TAGS</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-marigold"></span> METRO MANILA VET DIRECTORY</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-muted"></span> FREE LOCAL HEALTH TRACKER</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-deep"></span> ORGANIC BOTANICAL GROOMING</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-deep"></span> VET-FORMULATED DAILY SUPPLEMENTS</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-coral"></span> SMART NFC HEALTH TAGS</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-marigold"></span> METRO MANILA VET DIRECTORY</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-muted"></span> FREE LOCAL HEALTH TRACKER</span>
+        <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-deep"></span> ORGANIC BOTANICAL GROOMING</span>
+      </div>
+    </section>
+
+    <!-- Bento Ecosystem Overview ("The PawPal Way") -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase tracking-wider mb-4">The PawPal Ecosystem</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-ink leading-tight">
+              Little things that make <br />
+              <span class="text-emerald-deep">a big difference.</span>
+            </h2>
+          </div>
+          <p class="text-slate text-base sm:text-lg max-w-md">
+            We bring daily nutrition, smart gear, trusted clinics, and health records together so you spend more time making memories.
+          </p>
+        </div>
+
+        <!-- 3-Column Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          
+          <!-- Bento Card 1: Health Tracker -->
+          <article class="reveal reveal-delay-1 rounded-4xl bg-emerald-soft/70 border border-emerald-mint p-8 flex flex-col justify-between hover:shadow-soft transition-shadow">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-emerald-deep text-alabaster flex items-center justify-center text-xl">♡</span>
+                <span class="text-xs font-bold tracking-widest uppercase text-emerald-deep">01 / Health</span>
+              </div>
+              <h3 class="text-2xl font-bold text-ink mb-3">Stay on top of their wellbeing.</h3>
+              <p class="text-slate text-sm leading-relaxed mb-6">
+                Log vaccination dates, weight milestones, and medication reminders in one private, instant dashboard.
+              </p>
+            </div>
+            <div>
+              <div class="bg-alabaster rounded-2xl p-4 border border-borderline mb-5 flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase text-slate">Upcoming</span>
+                  <strong class="text-sm font-bold text-ink">5-in-1 Booster</strong>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-mint text-emerald-deep text-xs font-bold">JUL 18 ✓</span>
+              </div>
+              <button onclick="navigateTo('tracker')" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-deep hover:gap-3 transition-all">
+                <span>Open Health Tracker</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Bento Card 2: Curated Shop -->
+          <article class="reveal reveal-delay-2 rounded-4xl bg-coral-soft/65 border border-coral/25 p-8 flex flex-col justify-between hover:shadow-soft transition-shadow">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-coral text-white flex items-center justify-center text-xl">🛍️</span>
+                <span class="text-xs font-bold tracking-widest uppercase text-coral">02 / Shop</span>
+              </div>
+              <h3 class="text-2xl font-bold text-ink mb-3">Clean wellness & smart gear.</h3>
+              <p class="text-slate text-sm leading-relaxed mb-6">
+                Shop vet-approved omega chews, botanical oat shampoos, and NFC smart tags synced to your pet's ID.
+              </p>
+            </div>
+            <div>
+              <div class="bg-alabaster rounded-2xl p-4 border border-borderline mb-5 flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase text-slate">Member Perk</span>
+                  <strong class="text-sm font-bold text-ink">Care+ Annual Pass</strong>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-coral-soft text-coral text-xs font-bold">15% OFF</span>
+              </div>
+              <button onclick="navigateTo('shop')" class="inline-flex items-center gap-2 text-sm font-bold text-coral hover:gap-3 transition-all">
+                <span>Browse Wellness Shop</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Bento Card 3: Vet & Services -->
+          <article class="reveal reveal-delay-3 rounded-4xl bg-sky-soft/75 border border-sky-muted/60 p-8 flex flex-col justify-between hover:shadow-soft transition-shadow">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-ink text-alabaster flex items-center justify-center text-xl">⌖</span>
+                <span class="text-xs font-bold tracking-widest uppercase text-ink">03 / Discover</span>
+              </div>
+              <h3 class="text-2xl font-bold text-ink mb-3">Find their new favorite people.</h3>
+              <p class="text-slate text-sm leading-relaxed mb-6">
+                Explore vetted clinics, gentle groomers, and trusted daycare spaces across Metro Manila at a glance.
+              </p>
+            </div>
+            <div>
+              <div class="bg-alabaster rounded-2xl p-4 border border-borderline mb-5 flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase text-slate">Top Rated</span>
+                  <strong class="text-sm font-bold text-ink">6 Local Clinics</strong>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-marigold-soft text-ink text-xs font-bold">★ 4.9 Avg</span>
+              </div>
+              <button onclick="navigateTo('vets')" class="inline-flex items-center gap-2 text-sm font-bold text-ink hover:gap-3 transition-all">
+                <span>Find a Vet Near You</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Wellness Storefront Preview -->
+    <section class="py-20 lg:py-28 bg-cream border-y border-borderline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-coral-soft text-coral text-xs font-bold uppercase tracking-wider mb-3">Curated Apothecary & Gear</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-ink">Everyday essentials, <span class="text-emerald-deep">elevated.</span></h2>
+          </div>
+          <button onclick="navigateTo('shop')" class="btn-pill self-start sm:self-auto px-6 py-3 rounded-full bg-ink hover:bg-emerald-deep text-alabaster text-sm font-semibold">
+            View Full Store (6) →
+          </button>
+        </div>
+
+        <!-- 3 Featured Products -->
+        <div id="home-featured-products" class="card-in grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Populated dynamically from PRODUCT_CATALOG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Parallax Editorial Banner -->
+    <section class="relative py-24 lg:py-32 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal keep-dark relative rounded-5xl overflow-hidden bg-ink text-alabaster p-8 sm:p-14 lg:p-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Subtle Parallax Glow -->
+          <div data-parallax="0.15" class="parallax-layer pointer-events-none absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-emerald-deep/40 blur-3xl"></div>
+          
+          <div class="lg:col-span-7 space-y-6 relative z-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-alabaster/10 text-emerald-mint text-xs font-bold uppercase tracking-wider">
+              PawPal Care+ Membership
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+              More happy days. <br />
+              <span class="text-marigold">Less to remember.</span>
+            </h2>
+            <p class="text-alabaster/80 text-base sm:text-lg max-w-xl leading-relaxed">
+              Get unlimited cloud health profiles, priority vet booking across Metro Manila, and 15% off all PawPal supplements and smart tags.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button onclick="addToCart('care-plus')" class="btn-pill px-7 py-4 rounded-full bg-marigold hover:bg-coral text-ink hover:text-white font-bold text-sm sm:text-base">
+                Join Care+ — ₱1,490/yr
+              </button>
+              <button onclick="navigateTo('tracker')" class="btn-pill px-7 py-4 rounded-full bg-alabaster/10 hover:bg-alabaster/20 text-alabaster font-semibold text-sm sm:text-base">
+                Try Free Tracker First
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative z-10">
+            <div data-parallax="-0.06" class="parallax-layer rounded-4xl overflow-hidden border border-alabaster/15 shadow-2xl aspect-[4/3]">
+              <img 
+                src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85" 
+                alt="Dog and pet parent relaxing together"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: CURATED WELLNESS SHOP                                         -->
+  <!-- ===================================================================== -->
+  <main id="view-shop" class="page-view">
+    <section class="pt-12 pb-12 bg-cream border-b border-borderline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-coral-soft text-coral text-xs font-bold uppercase tracking-wider">PawPal Wellness Apothecary</span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-ink leading-tight">
+            Thoughtful goods for <br /><span class="text-emerald-deep">healthier routines.</span>
+          </h1>
+          <p class="text-slate text-lg">
+            Vet-formulated supplements, gentle botanical washes, smart NFC safety gear, and care memberships—delivered to your doorstep.
+          </p>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="mt-8 flex flex-wrap items-center gap-2.5" id="shop-filters">
+          <button onclick="filterShop('all')" data-shop-filter="all" class="shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-ink text-alabaster transition-all">All Products</button>
+          <button onclick="filterShop('supplements')" data-shop-filter="supplements" class="shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Health & Supplements</button>
+          <button onclick="filterShop('gear')" data-shop-filter="gear" class="shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Smart Gear & Kits</button>
+          <button onclick="filterShop('grooming')" data-shop-filter="grooming" class="shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Grooming & Treats</button>
+          <button onclick="filterShop('membership')" data-shop-filter="membership" class="shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Care Plans</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="shop-product-grid" class="card-in grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: FIND A VET DIRECTORY                                          -->
+  <!-- ===================================================================== -->
+  <main id="view-vets" class="page-view">
+    <section class="pt-12 pb-12 bg-cream border-b border-borderline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase tracking-wider">Trusted Care, Closer to Home</span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-ink leading-tight">
+            Find a vet who <br /><span class="text-emerald-deep">gets your pet.</span>
+          </h1>
+          <p class="text-slate text-lg">
+            Explore veterinary clinics across Metro Manila and request an appointment in seconds.
+          </p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="mt-8 bg-alabaster p-3 rounded-3xl border border-borderline shadow-soft grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-5 relative flex items-center">
+            <span class="absolute left-4 text-slate">⌕</span>
+            <input id="vet-search" type="search" oninput="filterVets()" placeholder="Search clinic, city, or care..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream/70 border border-transparent focus:border-emerald-deep focus:bg-alabaster text-sm text-ink outline-none transition-all" />
+          </div>
+          <div class="lg:col-span-3">
+            <select id="vet-location" onchange="filterVets()" aria-label="Filter by city" class="w-full px-4 py-3 rounded-2xl bg-cream/70 border border-transparent focus:border-emerald-deep text-sm text-ink outline-none">
+              <option value="">All locations</option>
+              <option value="pasig">Pasig City</option>
+              <option value="quezon city">Quezon City</option>
+              <option value="mandaluyong">Mandaluyong</option>
+              <option value="marikina">Marikina</option>
+              <option value="cainta">Cainta</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <select id="vet-service" onchange="filterVets()" aria-label="Filter by service" class="w-full px-4 py-3 rounded-2xl bg-cream/70 border border-transparent focus:border-emerald-deep text-sm text-ink outline-none">
+              <option value="">All services</option>
+              <option value="consultation">Consultation</option>
+              <option value="vaccination">Vaccination</option>
+              <option value="grooming">Grooming</option>
+              <option value="emergency">Emergency</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <button onclick="resetVetFilters()" class="w-full h-full py-3 px-4 rounded-2xl bg-ink hover:bg-emerald-deep text-alabaster text-sm font-semibold transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-2xl font-bold text-ink">Partner & Local Clinics</h2>
+          <span id="vet-count-label" class="px-3.5 py-1 rounded-full bg-cream border border-borderline text-xs font-bold text-slate">6 clinics</span>
+        </div>
+
+        <div id="vet-grid" class="card-in grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="vet-empty-state" class="hidden text-center py-16 bg-cream rounded-4xl border border-borderline">
+          <span class="text-4xl block mb-3">⌕</span>
+          <h3 class="text-xl font-bold text-ink">No clinics match your filter</h3>
+          <p class="text-slate text-sm mt-1 mb-5">Try clearing your filters or searching a different neighborhood.</p>
+          <button onclick="resetVetFilters()" class="px-6 py-2.5 rounded-full bg-emerald-deep text-alabaster text-sm font-semibold">Show All Clinics</button>
+        </div>
+
+        <p class="mt-10 text-xs text-slate text-center">
+          Clinic details and availability may change. Please contact the clinic to confirm current hours and services.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: PET SERVICES                                                  -->
+  <!-- ===================================================================== -->
+  <main id="view-services" class="page-view">
+    <section class="pt-12 pb-12 bg-cream border-b border-borderline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-sky-soft text-ink text-xs font-bold uppercase tracking-wider">Everyday Care & Enrichment</span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-ink leading-tight">
+            Everyday care for <br /><span class="text-emerald-deep">every kind of pet.</span>
+          </h1>
+          <p class="text-slate text-lg">
+            From gentle spa grooming to supervised daycare and positive-reinforcement training sessions.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-2.5" id="service-filters">
+          <button onclick="filterServices('all')" data-service-filter="all" class="service-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-ink text-alabaster transition-all">All Services</button>
+          <button onclick="filterServices('wellness')" data-service-filter="wellness" class="service-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Wellness & Spa</button>
+          <button onclick="filterServices('daily')" data-service-filter="daily" class="service-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Boarding & Daycare</button>
+          <button onclick="filterServices('learning')" data-service-filter="learning" class="service-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all">Behavior & Training</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="service-grid" class="card-in grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: INTERACTIVE PET HEALTH TRACKER                                -->
+  <!-- ===================================================================== -->
+  <main id="view-tracker" class="page-view">
+    <section class="pt-12 pb-10 bg-cream border-b border-borderline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="space-y-3">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase tracking-wider">Your PawPal Dashboard</span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-ink">
+            Your pet's health, <span class="text-emerald-deep">all in one place.</span>
+          </h1>
+          <p class="text-slate text-base max-w-xl">
+            Manage pet profiles, log vaccinations, track weight progress, and keep due dates organized locally on your device.
+          </p>
+        </div>
+        <button onclick="openPetModal()" class="btn-pill self-start sm:self-auto px-6 py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-semibold text-sm shadow-soft flex items-center gap-2">
+          <span>＋</span>
+          <span>Add a Pet</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Sidebar: Pet List -->
+          <aside class="lg:col-span-4 space-y-5">
+            <div class="bg-cream rounded-4xl p-6 border border-borderline">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate">My Companions</span>
+                <span id="tracker-pet-count" class="px-2.5 py-0.5 rounded-full bg-alabaster text-ink text-xs font-bold border border-borderline">0</span>
+              </div>
+              <div id="tracker-pet-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="bg-emerald-soft/70 rounded-3xl p-5 border border-emerald-mint flex items-start gap-3.5">
+              <span class="text-xl">🔒</span>
+              <div>
+                <h4 class="text-sm font-bold text-ink">Stored locally on your device</h4>
+                <p class="text-xs text-slate mt-1 leading-relaxed">
+                  Keep your pet profiles, important health details, and care history organized in one place.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Workspace: Selected Pet Records -->
+          <div id="tracker-workspace" class="lg:col-span-8">
+            <!-- Populated dynamically -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 6: ABOUT PAWPAL & FAQ                                            -->
+  <!-- ===================================================================== -->
+  <main id="view-about" class="page-view">
+    <section class="pt-12 pb-16 bg-cream border-b border-borderline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-marigold-soft text-ink text-xs font-bold uppercase tracking-wider">Our Story & Values</span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-ink leading-tight">
+            Big love deserves <br /><span class="text-emerald-deep">thoughtful care.</span>
+          </h1>
+          <p class="text-slate text-lg">
+            We're building a warmer, calmer way for pet parents in the Philippines to shop clean wellness goods, discover clinics, and stay organized.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+        
+        <!-- Story Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-4xl overflow-hidden border border-borderline shadow-soft aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1000&q=85" alt="Happy companion dog resting" class="w-full h-full object-cover" />
+            </div>
+            <div class="absolute -bottom-5 right-6 bg-coral text-white px-5 py-3 rounded-full font-display font-bold text-sm shadow-float">
+              Made with love & care ♡
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-deep">Why We Started</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">Because they're family, too.</h2>
+            <p class="text-slate leading-relaxed">
+              Every pet parent knows how the little details add up: remembering vaccine boosters, finding a gentle vet clinic, restocking omega chews, and keeping health notes handy during emergencies.
+            </p>
+            <p class="text-slate leading-relaxed">
+              PawPal brings clean daily essentials and practical digital tools into one calm, colorful space designed around real life with pets.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="navigateTo('shop')" class="btn-pill px-6 py-3 rounded-full bg-emerald-deep text-alabaster text-sm font-semibold">Explore Our Shop →</button>
+              <button onclick="navigateTo('tracker')" class="btn-pill px-6 py-3 rounded-full bg-cream border border-borderline text-ink text-sm font-semibold">Open Pet Tracker</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-8 rounded-4xl bg-cream border border-borderline space-y-3">
+            <span class="w-11 h-11 rounded-2xl bg-coral-soft text-coral flex items-center justify-center text-xl font-bold">♡</span>
+            <h3 class="text-xl font-bold text-ink">Compassion first</h3>
+            <p class="text-sm text-slate leading-relaxed">Every companion deserves patience, clean ingredients, and thoughtful preventive attention.</p>
+          </div>
+          <div class="p-8 rounded-4xl bg-cream border border-borderline space-y-3">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-soft text-emerald-deep flex items-center justify-center text-xl font-bold">✧</span>
+            <h3 class="text-xl font-bold text-ink">Calm simplicity</h3>
+            <p class="text-sm text-slate leading-relaxed">Useful technology should reduce clutter, never overwhelm your eyes or your schedule.</p>
+          </div>
+          <div class="p-8 rounded-4xl bg-cream border border-borderline space-y-3">
+            <span class="w-11 h-11 rounded-2xl bg-sky-soft text-ink flex items-center justify-center text-xl font-bold">⌖</span>
+            <h3 class="text-xl font-bold text-ink">Community rooted</h3>
+            <p class="text-sm text-slate leading-relaxed">Connecting Metro Manila pet families with neighborhood clinics and trusted local caretakers.</p>
+          </div>
+        </div>
+
+        <!-- FAQ & Contact Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-deep">Good to Know</span>
+            <h2 class="text-3xl font-extrabold text-ink mb-6">Frequently Asked Questions</h2>
+            
+            <details class="group bg-cream rounded-3xl border border-borderline p-5" open>
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-ink list-none">
+                <span>How does the PawPal Smart NFC Tag work?</span>
+                <span class="faq-chevron text-xl text-emerald-deep transition-transform">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-slate leading-relaxed">
+                Simply tap any smartphone to your pet's anodized tag or scan the laser-etched QR code to display their emergency contact info and vaccination status—no app required.
+              </p>
+            </details>
+
+            <details class="group bg-cream rounded-3xl border border-borderline p-5">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-ink list-none">
+                <span>Is the Pet Health Tracker free to use?</span>
+                <span class="faq-chevron text-xl text-emerald-deep transition-transform">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-slate leading-relaxed">
+                Yes! You can create profiles and log health records completely free. Your records stay stored locally in your browser.
+              </p>
+            </details>
+
+            <details class="group bg-cream rounded-3xl border border-borderline p-5">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-ink list-none">
+                <span>Where do you deliver wellness shop orders?</span>
+                <span class="faq-chevron text-xl text-emerald-deep transition-transform">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-slate leading-relaxed">
+                We offer same-day courier delivery across Metro Manila (Pasig, QC, Mandaluyong, Makati, BGC, Marikina, Cainta) and nationwide shipping across the Philippines.
+              </p>
+            </details>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-6 bg-cream rounded-4xl p-8 border border-borderline">
+            <span class="text-xs font-bold uppercase tracking-wider text-coral">Say Hello</span>
+            <h3 class="text-2xl font-extrabold text-ink mt-1 mb-2">Have a question? We're all ears.</h3>
+            <p class="text-sm text-slate mb-6">Send us a note and our pet care concierge will get back to you.</p>
+            
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate mb-1.5">Your Name</label>
+                <input type="text" required placeholder="e.g. Camille Santos" class="w-full px-4 py-3 rounded-2xl bg-alabaster border border-borderline focus:border-emerald-deep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate mb-1.5">Email Address</label>
+                <input type="email" required placeholder="camille@example.com" class="w-full px-4 py-3 rounded-2xl bg-alabaster border border-borderline focus:border-emerald-deep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate mb-1.5">Message</label>
+                <textarea rows="3" required placeholder="How can we help you and your pet?" class="w-full px-4 py-3 rounded-2xl bg-alabaster border border-borderline focus:border-emerald-deep outline-none text-sm"></textarea>
+              </div>
+              <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-semibold text-sm">
+                Send Message →
+              </button>
+              <p id="contact-feedback" class="text-xs font-semibold text-emerald-deep hidden"></p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 7: PAWPAL ACCOUNT SIGN UP / LOG IN -->
+  <main id="view-auth" class="page-view">
+    <section class="min-h-[72vh] py-14 sm:py-20 bg-cream border-b border-borderline flex items-center">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase tracking-wider">Welcome to the PawPal pack</span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight text-ink">Care starts with <span class="text-emerald-deep">being connected.</span></h1>
+            <p class="text-slate text-lg leading-relaxed max-w-xl">Create an account or log in to manage your pet profiles, keep track of wellness records, and enjoy a more personal PawPal experience.</p>
+            <div class="flex flex-wrap gap-3 text-sm text-slate"><span class="px-4 py-2 rounded-full bg-alabaster border border-borderline">Pet health profiles</span><span class="px-4 py-2 rounded-full bg-alabaster border border-borderline">Wellness shop</span><span class="px-4 py-2 rounded-full bg-alabaster border border-borderline">Care updates</span></div>
+          </div>
+          <div class="bg-alabaster rounded-4xl border border-borderline shadow-float p-6 sm:p-9">
+            <div class="flex p-1.5 rounded-full bg-cream border border-borderline mb-7">
+              <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="flex-1 py-3 rounded-full text-sm font-bold bg-emerald-deep text-alabaster transition-all">Create Account</button>
+              <button id="auth-tab-login" onclick="setAuthMode('login')" class="flex-1 py-3 rounded-full text-sm font-bold text-slate hover:text-ink transition-all">Log In</button>
+            </div>
+            <form id="auth-signup-form" onsubmit="handleSignUp(event)" class="space-y-4">
+              <div><label for="signup-name" class="block text-xs font-bold uppercase tracking-wide text-slate mb-1.5">Full Name</label><input id="signup-name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-borderline focus:border-emerald-deep outline-none text-sm" /></div>
+              <div><label for="signup-email" class="block text-xs font-bold uppercase tracking-wide text-slate mb-1.5">Email Address</label><input id="signup-email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-borderline focus:border-emerald-deep outline-none text-sm" /></div>
+              <div><label for="signup-password" class="block text-xs font-bold uppercase tracking-wide text-slate mb-1.5">Password</label><input id="signup-password" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-borderline focus:border-emerald-deep outline-none text-sm" /></div>
+              <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-bold text-sm">Create My PawPal Account →</button>
+            </form>
+            <form id="auth-login-form" onsubmit="handleLogIn(event)" class="space-y-4 hidden">
+              <div><label for="login-email" class="block text-xs font-bold uppercase tracking-wide text-slate mb-1.5">Email Address</label><input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-borderline focus:border-emerald-deep outline-none text-sm" /></div>
+              <div><label for="login-password" class="block text-xs font-bold uppercase tracking-wide text-slate mb-1.5">Password</label><input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full px-4 py-3.5 rounded-2xl bg-cream/70 border border-borderline focus:border-emerald-deep outline-none text-sm" /></div>
+              <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-bold text-sm">Log In →</button>
+            </form>
+            <div id="auth-feedback" role="status" aria-live="polite" class="hidden mt-5 p-4 rounded-2xl bg-emerald-soft text-emerald-deep text-sm font-semibold"></div>
+            <p class="mt-6 text-xs leading-relaxed text-slate">By continuing, you agree to PawPal's Terms of Service and Privacy Policy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="keep-dark bg-ink text-alabaster pt-16 pb-12 border-t border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-alabaster/10">
+        
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-emerald-deep text-alabaster flex items-center justify-center text-base">🐾</span>
+            <span class="font-display font-extrabold text-2xl tracking-tight">paw<span class="text-emerald-mint">pal</span></span>
+          </div>
+          <p class="text-sm text-alabaster/70 max-w-xs leading-relaxed">
+            Thoughtful wellness essentials, trusted vet discovery, and simple health tracking for the people who love their pets.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-sm">
+          <strong class="block text-xs font-bold uppercase tracking-wider text-alabaster/50 mb-3">Platform</strong>
+          <button onclick="navigateTo('shop')" class="block text-alabaster/80 hover:text-emerald-mint">Wellness Shop</button>
+          <button onclick="navigateTo('vets')" class="block text-alabaster/80 hover:text-emerald-mint">Find a Vet</button>
+          <button onclick="navigateTo('services')" class="block text-alabaster/80 hover:text-emerald-mint">Pet Services</button>
+          <button onclick="navigateTo('tracker')" class="block text-alabaster/80 hover:text-emerald-mint">Health Tracker</button>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-sm">
+          <strong class="block text-xs font-bold uppercase tracking-wider text-alabaster/50 mb-3">Company</strong>
+          <button onclick="navigateTo('about')" class="block text-alabaster/80 hover:text-emerald-mint">Our Story</button>
+          <button onclick="navigateTo('about')" class="block text-alabaster/80 hover:text-emerald-mint">FAQs</button>
+          <button onclick="navigateTo('about')" class="block text-alabaster/80 hover:text-emerald-mint">Contact Us</button>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3">
+          <strong class="block text-xs font-bold uppercase tracking-wider text-alabaster/50">Stay in the loop</strong>
+          <p class="text-sm text-alabaster/75">Seasonal pet care tips & 10% off your first wellness order.</p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+            <input type="email" required placeholder="Your email address" class="flex-1 px-4 py-3 rounded-full bg-alabaster/10 border border-alabaster/15 text-sm text-alabaster placeholder:text-alabaster/45 outline-none focus:border-emerald-mint" />
+            <button type="submit" aria-label="Subscribe" class="px-5 py-3 rounded-full bg-emerald-deep hover:bg-marigold hover:text-ink text-alabaster font-bold text-sm transition-colors">→</button>
+          </form>
+          <p id="newsletter-feedback" class="text-xs text-emerald-mint hidden"></p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/60">
+        <span>© 2026 PawPal. Made with care in Metro Manila.</span>
+        <span class="text-center leading-relaxed">Made by : <strong>Ricario, Federico III Nebril</strong><br />Block : <strong>ICS-01-302A</strong></span>
+        <span>For happier, healthier pets. ♡</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER & CHECKOUT MODAL                       -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="cart-drawer" aria-label="Shopping Bag" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-alabaster border-l border-borderline shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-borderline flex items-center justify-between bg-cream/60">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛍️</span>
+        <h2 class="text-xl font-extrabold text-ink">Your Wellness Bag</h2>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close bag" class="w-9 h-9 rounded-full bg-alabaster border border-borderline flex items-center justify-center text-ink hover:bg-sand">✕</button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-6 py-3 bg-emerald-soft/80 border-b border-emerald-mint text-xs font-medium text-ink">
+      <div class="flex justify-between mb-1.5">
+        <span id="shipping-status-text">Add ₱1,500 for free Metro Manila delivery</span>
+        <span id="shipping-percent" class="font-bold text-emerald-deep">0%</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-alabaster overflow-hidden">
+        <div id="shipping-progress-bar" class="h-full bg-emerald-deep transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer / Checkout -->
+    <div id="cart-footer" class="p-6 border-t border-borderline bg-cream/60 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-ink">₱0</span>
+        </div>
+        <div class="flex justify-between text-slate">
+          <span>Metro Manila Delivery</span>
+          <span id="cart-shipping" class="font-semibold text-emerald-deep">₱95</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-ink pt-2 border-t border-borderline">
+          <span>Estimated Total</span>
+          <span id="cart-total">₱0</span>
+        </div>
+      </div>
+      <button id="checkout-btn" onclick="openCheckoutModal()" disabled class="btn-pill w-full py-4 rounded-full bg-emerald-deep disabled:opacity-40 disabled:pointer-events-none hover:bg-emerald-hover text-alabaster font-bold text-sm shadow-soft">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Confirmation Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-4xl border border-borderline max-w-md w-full p-7 shadow-2xl relative">
+      <button onclick="closeModal('checkout-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream flex items-center justify-center text-ink">✕</button>
+      <div id="checkout-form-view">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase mb-2">Express Checkout</span>
+        <h3 class="text-2xl font-extrabold text-ink mb-1">Complete your order</h3>
+        <p class="text-xs text-slate mb-5">Enter your delivery details to review and place your order.</p>
+        <form onsubmit="submitOrder(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Recipient Name</label>
+            <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Delivery Address (Metro Manila)</label>
+            <input type="text" required placeholder="Unit 4B, Kapitolyo, Pasig City" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Payment Method</label>
+            <select class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep">
+              <option>GCash / Maya Instant Pay</option>
+              <option>Cash on Delivery (COD)</option>
+              <option>Credit / Debit Card</option>
+            </select>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cream flex justify-between items-center text-sm font-bold text-ink">
+            <span>Total Payable</span>
+            <span id="modal-checkout-total" class="text-lg text-emerald-deep">₱0</span>
+          </div>
+          <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-bold text-sm">
+            Place Order Now ✓
+          </button>
+        </form>
+      </div>
+      <div id="checkout-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-mint text-emerald-deep flex items-center justify-center text-3xl mx-auto">✓</div>
+        <h3 class="text-2xl font-extrabold text-ink">Order Confirmed!</h3>
+        <p class="text-sm text-slate">Thank you for shopping with PawPal. Your pet's wellness goodies are being packed with care.</p>
+        <button onclick="closeModal('checkout-modal')" class="px-6 py-3 rounded-full bg-ink text-alabaster text-sm font-semibold">Back to PawPal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vet Appointment Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-4xl border border-borderline max-w-md w-full p-7 shadow-2xl relative">
+      <button onclick="closeModal('booking-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream flex items-center justify-center text-ink">✕</button>
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase mb-2">Appointment Request</span>
+      <h3 class="text-2xl font-extrabold text-ink mb-1">Let's plan a visit.</h3>
+      <p class="text-xs text-slate mb-5">Request a consultation slot at your selected partner clinic.</p>
+      <form onsubmit="submitBooking(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate mb-1">Selected Clinic</label>
+          <input id="booking-clinic-name" readonly class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm font-bold text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate mb-1">Pet Parent Name</label>
+          <input type="text" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Preferred Date</label>
+            <input type="date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Visit Reason</label>
+            <select class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep">
+              <option>Wellness Check</option>
+              <option>Vaccination</option>
+              <option>Consultation</option>
+              <option>Grooming</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-bold text-sm">
+          Confirm Request →
+        </button>
+        <p id="booking-feedback" class="text-xs font-semibold text-emerald-deep hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Pet Modal (Tracker) -->
+  <div id="pet-modal" class="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-4xl border border-borderline max-w-md w-full p-7 shadow-2xl relative">
+      <button onclick="closeModal('pet-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream flex items-center justify-center text-ink">✕</button>
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-soft text-emerald-deep text-xs font-bold uppercase mb-2">Companion Profile</span>
+      <h3 class="text-2xl font-extrabold text-ink mb-4">Add a Pet</h3>
+      <form onsubmit="savePetProfile(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate mb-1">Pet's Name</label>
+          <input id="pet-name-input" required placeholder="e.g. Milo" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none focus:border-emerald-deep" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Species</label>
+            <select id="pet-species-input" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none">
+              <option>Dog</option>
+              <option>Cat</option>
+              <option>Rabbit</option>
+              <option>Bird</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Avatar</label>
+            <select id="pet-emoji-input" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none">
+              <option value="🐶">🐶 Dog</option>
+              <option value="🐱">🐱 Cat</option>
+              <option value="🐰">🐰 Rabbit</option>
+              <option value="🐦">🐦 Bird</option>
+              <option value="🐾">🐾 Paw</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Breed</label>
+            <input id="pet-breed-input" placeholder="e.g. Aspin / Golden" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Weight (kg)</label>
+            <input id="pet-weight-input" type="number" step="0.1" placeholder="e.g. 9.5" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none" />
+          </div>
+        </div>
+        <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-bold text-sm">
+          Save Companion Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Health Record Modal (Tracker) -->
+  <div id="record-modal" class="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-4xl border border-borderline max-w-md w-full p-7 shadow-2xl relative">
+      <button onclick="closeModal('record-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream flex items-center justify-center text-ink">✕</button>
+      <span class="inline-block px-3 py-1 rounded-full bg-coral-soft text-coral text-xs font-bold uppercase mb-2">Wellness Log</span>
+      <h3 class="text-2xl font-extrabold text-ink mb-4">Add Health Record</h3>
+      <form onsubmit="saveHealthRecord(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate mb-1">Record Type</label>
+          <select id="record-type-input" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none">
+            <option>Vaccination</option>
+            <option>Deworming</option>
+            <option>Vet Checkup</option>
+            <option>Medication</option>
+            <option>Weight Check</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate mb-1">Details / Notes</label>
+          <input id="record-details-input" required placeholder="e.g. Anti-rabies & 5-in-1 booster" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Date Logged</label>
+            <input id="record-date-input" type="date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate mb-1">Next Due (Optional)</label>
+            <input id="record-due-input" type="date" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-borderline text-sm outline-none" />
+          </div>
+        </div>
+        <button type="submit" class="btn-pill w-full py-3.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster font-bold text-sm">
+          Save Health Note
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast-pill" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-ink text-alabaster text-sm font-semibold shadow-float flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    <span class="w-5 h-5 rounded-full bg-emerald-deep text-alabaster flex items-center justify-center text-xs">✓</span>
+    <span id="toast-message">Added to your bag</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & INTERACTIVITY                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DATA CATALOGS (SHOP PRODUCTS, VETS, SERVICES)
+    // -----------------------------------------------------------------------
+    const PRODUCT_CATALOG = [
+      {
+        id: 'smart-tag',
+        name: 'PawPal Smart NFC & QR Tag',
+        category: 'gear',
+        badge: 'Bestseller',
+        badgeBg: 'bg-emerald-mint text-emerald-deep',
+        price: 699,
+        description: 'Waterproof anodized aluminum ID tag that opens your pet’s digital health & emergency card with one phone tap.',
+        image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
+        featured: true
+      },
+      {
+        id: 'omega-chews',
+        name: 'Daily Mobility & Coat Omega Chews',
+        category: 'supplements',
+        badge: 'Vet Formulated',
+        badgeBg: 'bg-marigold-soft text-ink',
+        price: 850,
+        description: '60 soft chews packed with wild salmon oil, glucosamine, and biotin for shiny coats and playful joints.',
+        image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=800&q=80',
+        featured: true
+      },
+      {
+        id: 'oat-shampoo',
+        name: 'Botanical Oat & Aloe Soothing Wash',
+        category: 'grooming',
+        badge: 'Sensitive Skin',
+        badgeBg: 'bg-sky-soft text-ink',
+        price: 480,
+        description: 'pH-balanced, sulfate-free colloidal oatmeal shampoo that calms itchy skin and leaves a subtle lavender-chamomile scent.',
+        image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80',
+        featured: true
+      },
+      {
+        id: 'salmon-treats',
+        name: 'Freeze-Dried Salmon & Pumpkin Bites',
+        category: 'grooming',
+        badge: 'Single Ingredient',
+        badgeBg: 'bg-coral-soft text-coral',
+        price: 390,
+        description: 'Gently freeze-dried Pacific salmon cubes with organic pumpkin for digestive harmony and high-value training.',
+        image: 'https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=800&q=80',
+        featured: false
+      },
+      {
+        id: 'care-plus',
+        name: 'PawPal Care+ Annual Membership',
+        category: 'membership',
+        badge: 'Save 15%',
+        badgeBg: 'bg-coral-soft text-coral',
+        price: 1490,
+        description: '12 months of priority vet booking, unlimited pet profiles, and 15% automatic savings on every wellness restock.',
+        image: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80',
+        featured: false
+      },
+      {
+        id: 'starter-kit',
+        name: 'New Companion Wellness Starter Kit',
+        category: 'gear',
+        badge: 'Complete Bundle',
+        badgeBg: 'bg-emerald-mint text-emerald-deep',
+        price: 1850,
+        description: 'Everything for day one: Smart NFC Tag, Bamboo Slicker Brush, Oat Wash, and Salmon Training Treats in a keepsake box.',
+        image: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80',
+        featured: false
+      }
+    ];
+
+    const VET_DIRECTORY = [
+      {
+        name: 'Greenfield Animal Care',
+        city: 'Pasig City',
+        cityKey: 'pasig',
+        rating: '4.9',
+        services: ['consultation', 'vaccination'],
+        serviceText: 'Consultation · Vaccination',
+        price: 'From ₱500',
+        desc: 'Warm general care, wellness checks, and routine puppy/kitten vaccinations.',
+        image: 'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Kind Paws Veterinary Hub',
+        city: 'Quezon City',
+        cityKey: 'quezon city',
+        rating: '4.8',
+        services: ['consultation', 'vaccination', 'emergency'],
+        serviceText: 'Consultation · Emergency',
+        price: 'From ₱450',
+        desc: 'Preventive medicine, diagnostics, and urgent care support for cats and dogs.',
+        image: 'https://images.unsplash.com/photo-1551730459-92db2a308d6a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Happy Tails Pet Clinic',
+        city: 'Mandaluyong',
+        cityKey: 'mandaluyong',
+        rating: '4.7',
+        services: ['consultation', 'vaccination'],
+        serviceText: 'Consultation · Vaccination',
+        price: 'From ₱400',
+        desc: 'Compassionate neighborhood checkups and annual booster programs.',
+        image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'The Furry Doctor',
+        city: 'Marikina',
+        cityKey: 'marikina',
+        rating: '4.8',
+        services: ['consultation', 'emergency'],
+        serviceText: 'Consultation · Emergency',
+        price: 'From ₱550',
+        desc: 'Comprehensive diagnostics and urgent care guidance for furry family members.',
+        image: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Cuddle Care Animal Clinic',
+        city: 'Cainta',
+        cityKey: 'cainta',
+        rating: '4.9',
+        services: ['consultation', 'vaccination', 'grooming'],
+        serviceText: 'Grooming · Vaccination',
+        price: 'From ₱480',
+        desc: 'Full-service neighborhood clinic pairing preventive vet care with gentle grooming.',
+        image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Paws & Whiskers Wellness',
+        city: 'Pasig City',
+        cityKey: 'pasig',
+        rating: '4.6',
+        services: ['consultation', 'vaccination'],
+        serviceText: 'Consultation · Feline Friendly',
+        price: 'From ₱420',
+        desc: 'Quiet, stress-free wellness visits tailored for cats and small companions.',
+        image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const SERVICES_LIST = [
+      {
+        num: '01',
+        title: 'Botanical Pet Grooming',
+        category: 'wellness',
+        tag: 'WELLNESS & SPA',
+        price: 'From ₱350',
+        desc: 'Warm oat baths, gentle brushing, sanitary trims, and nail care to keep coats soft and stress-free.',
+        image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        num: '02',
+        title: 'Cozy Overnight Boarding',
+        category: 'daily',
+        tag: 'BOARDING & DAYCARE',
+        price: 'From ₱600 / night',
+        desc: 'Cage-free suites with supervised playgroups, photo updates, and evening bedtime routines.',
+        image: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        num: '03',
+        title: 'Positive Behavior Training',
+        category: 'learning',
+        tag: 'BEHAVIOR & TRAINING',
+        price: 'From ₱500 / session',
+        desc: 'Build joyful communication and leash manners using reward-based, science-backed coaching.',
+        image: 'https://images.unsplash.com/photo-1551717743-49959800b1f6?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        num: '04',
+        title: 'Social Play Daycare',
+        category: 'daily',
+        tag: 'BOARDING & DAYCARE',
+        price: 'From ₱250 / day',
+        desc: 'Enriching daytime socialization and brain games while you focus on work or errands.',
+        image: 'https://images.unsplash.com/photo-1516733968668-dbdce39c4651?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        num: '05',
+        title: 'Nutrition & Supplement Consult',
+        category: 'wellness',
+        tag: 'WELLNESS & SPA',
+        price: 'From ₱300',
+        desc: 'Tailored feeding plans and supplement pairings based on your companion’s age, breed, and energy.',
+        image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        num: '06',
+        title: 'Preventive Vet Checkup',
+        category: 'wellness',
+        tag: 'CLINICAL CARE',
+        price: 'From ₱450',
+        desc: 'Routine nose-to-tail examinations and vaccination scheduling with local partner clinics.',
+        image: 'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. STATE MANAGEMENT (CART & PET HEALTH TRACKER)
+    // -----------------------------------------------------------------------
+    let cart = JSON.parse(localStorage.getItem('pawpal_cart') || '[]');
+    let pets = JSON.parse(localStorage.getItem('pawpal_pets') || 'null');
+    let activePetId = null;
+
+    // Seed friendly starter pet profile if first visit so dashboard feels alive
+    if (!pets) {
+      pets = [
+        {
+          id: 'pet-milo',
+          name: 'Milo',
+          species: 'Dog',
+          breed: 'Golden Retriever Mix',
+          weight: '14.2',
+          emoji: '🐶',
+          records: [
+            {
+              id: 'rec-1',
+              type: 'Vaccination',
+              details: '5-in-1 Core Booster & Anti-Rabies',
+              date: '2026-06-12',
+              due: '2027-06-12'
+            },
+            {
+              id: 'rec-2',
+              type: 'Weight Check',
+              details: 'Healthy steady weight — started Omega Chews',
+              date: '2026-11-04',
+              due: ''
+            }
+          ]
+        }
+      ];
+      localStorage.setItem('pawpal_pets', JSON.stringify(pets));
+    }
+    if (pets.length > 0) activePetId = pets[0].id;
+
+    // -----------------------------------------------------------------------
+    // 3. NAVIGATION & PARALLAX / SCROLL REVEAL ENGINE
+    // -----------------------------------------------------------------------
+    function navigateTo(viewName) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      // Update Desktop & Mobile Nav Active States
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isMatch = btn.dataset.nav === viewName;
+        btn.className = isMatch
+          ? 'nav-link px-4 py-2 rounded-full text-sm font-medium transition-all bg-ink text-alabaster'
+          : 'nav-link px-4 py-2 rounded-full text-sm font-medium text-slate hover:text-ink transition-all flex items-center gap-1.5';
+      });
+
+      document.querySelectorAll('.nav-link-mobile').forEach(btn => {
+        const isMatch = btn.dataset.nav === viewName;
+        btn.className = isMatch
+          ? 'nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-semibold bg-ink text-alabaster'
+          : 'nav-link-mobile w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate hover:bg-cream flex items-center justify-between';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(triggerRevealCheck, 80);
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const isHidden = drawer.classList.contains('hidden');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      drawer.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+    }
+
+    // Smooth Hardware-Accelerated Parallax Handler
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      document.querySelectorAll('.parallax-layer').forEach(layer => {
+        const speed = parseFloat(layer.dataset.parallax || '0');
+        const rect = layer.getBoundingClientRect();
+        const offset = (rect.top + scrollY - window.innerHeight / 2) * speed * 0.35;
+        layer.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      });
+    }
+
+    // IntersectionObserver for Editorial Reveal Transitions
+    let revealObserver;
+    function initRevealObserver() {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      triggerRevealCheck();
+    }
+
+    function triggerRevealCheck() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (revealObserver) revealObserver.observe(el);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. WELLNESS SHOP & SLIDE-OVER CART LOGIC
+    // -----------------------------------------------------------------------
+    function renderProductCard(product) {
+      return `
+        <article class="editorial-card rounded-4xl bg-alabaster border border-borderline overflow-hidden flex flex-col justify-between shadow-soft hover:shadow-float transition-shadow">
+          <div>
+            <div class="relative aspect-[4/3] overflow-hidden bg-cream">
+              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-bold ${product.badgeBg} shadow-xs">
+                ${product.badge}
+              </span>
+            </div>
+            <div class="p-6 pb-4">
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <h3 class="text-xl font-bold text-ink leading-snug">${product.name}</h3>
+                <span class="font-display font-extrabold text-lg text-emerald-deep shrink-0">₱${product.price.toLocaleString()}</span>
+              </div>
+              <p class="text-sm text-slate leading-relaxed">${product.description}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="addToCart('${product.id}')" class="btn-pill w-full py-3.5 px-5 rounded-full bg-ink hover:bg-emerald-deep text-alabaster text-sm font-semibold flex items-center justify-center gap-2">
+              <span>＋</span>
+              <span>Add to Bag — ₱${product.price.toLocaleString()}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderShopViews(category = 'all') {
+      // Home featured products
+      const homeContainer = document.getElementById('home-featured-products');
+      if (homeContainer) {
+        homeContainer.innerHTML = PRODUCT_CATALOG
+          .filter(p => p.featured)
+          .map(renderProductCard)
+          .join('');
+      }
+
+      // Full shop grid
+      const shopContainer = document.getElementById('shop-product-grid');
+      if (shopContainer) {
+        const items = category === 'all'
+          ? PRODUCT_CATALOG
+          : PRODUCT_CATALOG.filter(p => p.category === category);
+        shopContainer.innerHTML = items.map(renderProductCard).join('');
+      }
+    }
+
+    function filterShop(category) {
+      document.querySelectorAll('.shop-chip').forEach(btn => {
+        const active = btn.dataset.shopFilter === category;
+        btn.className = active
+          ? 'shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-ink text-alabaster transition-all'
+          : 'shop-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all';
+      });
+      renderShopViews(category);
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCT_CATALOG.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
+      }
+      saveAndRenderCart();
+      const cc = document.getElementById('header-cart-count');
+      cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump');
+      showToast(`Added "${product.name}" to your bag`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(i => i.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem('pawpal_cart', JSON.stringify(cart));
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = totalCount;
+
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const shippingEl = document.getElementById('cart-shipping');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const freeShippingThreshold = 1500;
+      const qualifiesFree = subtotal >= freeShippingThreshold && subtotal > 0;
+      const shippingFee = subtotal === 0 ? 0 : (qualifiesFree ? 0 : 95);
+      const grandTotal = subtotal + shippingFee;
+
+      // Shipping Progress Bar
+      const pct = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+      document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
+      document.getElementById('shipping-percent').textContent = `${pct}%`;
+      document.getElementById('shipping-status-text').textContent = qualifiesFree
+        ? '🎉 You unlocked FREE Metro Manila delivery!'
+        : `Add ₱${Math.max(0, freeShippingThreshold - subtotal).toLocaleString()} more for free delivery`;
+
+      subtotalEl.textContent = `₱${subtotal.toLocaleString()}`;
+      shippingEl.textContent = subtotal === 0 ? '₱0' : (qualifiesFree ? 'FREE' : `₱${shippingFee}`);
+      totalEl.textContent = `₱${grandTotal.toLocaleString()}`;
+      document.getElementById('modal-checkout-total').textContent = `₱${grandTotal.toLocaleString()}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <span class="text-5xl mb-3">🛍️</span>
+            <h3 class="text-lg font-bold text-ink">Your wellness bag is empty</h3>
+            <p class="text-sm text-slate mt-1 mb-5 max-w-xs">Explore vet-formulated chews, soothing oat washes, and smart NFC tags.</p>
+            <button onclick="toggleCart(false); navigateTo('shop')" class="px-6 py-2.5 rounded-full bg-emerald-deep text-alabaster text-sm font-semibold">Browse Shop</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3.5 p-3.5 rounded-3xl bg-cream/75 border border-borderline">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-2xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-bold text-ink truncate">${item.name}</h4>
+            <span class="text-xs font-semibold text-emerald-deep">₱${item.price.toLocaleString()}</span>
+            <div class="mt-2 inline-flex items-center gap-2 bg-alabaster rounded-full px-2 py-0.5 border border-borderline">
+              <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 text-xs font-bold text-ink hover:text-coral">−</button>
+              <span class="text-xs font-bold px-1">${item.qty}</span>
+              <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 text-xs font-bold text-ink hover:text-emerald-deep">+</button>
+            </div>
+          </div>
+          <div class="text-right font-bold text-sm text-ink">
+            ₱${(item.price * item.qty).toLocaleString()}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function openCheckoutModal() {
+      toggleCart(false);
+      document.getElementById('checkout-form-view').classList.remove('hidden');
+      document.getElementById('checkout-success-view').classList.add('hidden');
+      openModal('checkout-modal');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      cart = [];
+      saveAndRenderCart();
+      document.getElementById('checkout-form-view').classList.add('hidden');
+      document.getElementById('checkout-success-view').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. VET DIRECTORY & SERVICES RENDERING
+    // -----------------------------------------------------------------------
+    function renderVets(list = VET_DIRECTORY) {
+      const grid = document.getElementById('vet-grid');
+      const empty = document.getElementById('vet-empty-state');
+      const countLabel = document.getElementById('vet-count-label');
+
+      countLabel.textContent = `${list.length} clinic${list.length === 1 ? '' : 's'}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(vet => `
+        <article class="editorial-card rounded-4xl bg-alabaster border border-borderline overflow-hidden flex flex-col justify-between shadow-soft">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden bg-cream">
+              <img src="${vet.image}" alt="${vet.name}" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-alabaster/90 backdrop-blur-xs text-[11px] font-bold uppercase tracking-wider text-ink">${vet.city}</span>
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-marigold-soft text-ink text-xs font-bold">★ ${vet.rating}</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-ink mb-2">${vet.name}</h3>
+              <p class="text-sm text-slate leading-relaxed mb-4">${vet.desc}</p>
+              <div class="flex items-center justify-between text-xs font-semibold pt-3 border-t border-borderline">
+                <span class="text-emerald-deep">✚ ${vet.serviceText}</span>
+                <span class="text-ink">${vet.price}</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openBookingModal('${vet.name}')" class="btn-pill w-full py-3 rounded-full bg-cream hover:bg-emerald-deep text-ink hover:text-alabaster border border-borderline text-sm font-semibold transition-colors">
+              Request Appointment
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterVets() {
+      const q = document.getElementById('vet-search').value.trim().toLowerCase();
+      const loc = document.getElementById('vet-location').value;
+      const srv = document.getElementById('vet-service').value;
+
+      const filtered = VET_DIRECTORY.filter(v => {
+        const matchesQuery = !q || v.name.toLowerCase().includes(q) || v.city.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q);
+        const matchesLoc = !loc || v.cityKey === loc;
+        const matchesSrv = !srv || v.services.includes(srv);
+        return matchesQuery && matchesLoc && matchesSrv;
+      });
+      renderVets(filtered);
+    }
+
+    function resetVetFilters() {
+      document.getElementById('vet-search').value = '';
+      document.getElementById('vet-location').value = '';
+      document.getElementById('vet-service').value = '';
+      renderVets(VET_DIRECTORY);
+    }
+
+    function openBookingModal(clinicName) {
+      document.getElementById('booking-clinic-name').value = clinicName;
+      document.getElementById('booking-feedback').classList.add('hidden');
+      openModal('booking-modal');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const fb = document.getElementById('booking-feedback');
+      fb.textContent = '✓ Your appointment request has been submitted. The clinic will contact you to confirm the details.';
+      fb.classList.remove('hidden');
+      setTimeout(() => closeModal('booking-modal'), 1400);
+    }
+
+    function renderServices(category = 'all') {
+      const grid = document.getElementById('service-grid');
+      const items = category === 'all' ? SERVICES_LIST : SERVICES_LIST.filter(s => s.category === category);
+
+      grid.innerHTML = items.map(srv => `
+        <article class="editorial-card rounded-4xl bg-alabaster border border-borderline overflow-hidden flex flex-col justify-between shadow-soft">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden bg-cream">
+              <img src="${srv.image}" alt="${srv.title}" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-4 left-4 w-9 h-9 rounded-full bg-ink text-alabaster font-display font-bold text-xs flex items-center justify-center">${srv.num}</span>
+            </div>
+            <div class="p-6">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-deep">${srv.tag}</span>
+              <h3 class="text-xl font-bold text-ink mt-1 mb-2">${srv.title}</h3>
+              <p class="text-sm text-slate leading-relaxed">${srv.desc}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-borderline/70 flex items-center justify-between">
+            <strong class="text-sm font-bold text-ink">${srv.price}</strong>
+            <button onclick="openBookingModal('${srv.title}')" class="text-sm font-bold text-emerald-deep hover:underline">Book Session →</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterServices(cat) {
+      document.querySelectorAll('.service-chip').forEach(btn => {
+        const active = btn.dataset.serviceFilter === cat;
+        btn.className = active
+          ? 'service-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-ink text-alabaster transition-all'
+          : 'service-chip px-5 py-2.5 rounded-full text-sm font-semibold bg-alabaster text-slate border border-borderline hover:text-ink transition-all';
+      });
+      renderServices(cat);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE PET HEALTH TRACKER (LOCALSTORAGE)
+    // -----------------------------------------------------------------------
+    function renderTracker() {
+      const listEl = document.getElementById('tracker-pet-list');
+      const countEl = document.getElementById('tracker-pet-count');
+      const workspaceEl = document.getElementById('tracker-workspace');
+
+      countEl.textContent = pets.length;
+
+      if (pets.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate py-2">No companions added yet.</p>`;
+        workspaceEl.innerHTML = `
+          <div class="bg-cream rounded-4xl p-10 border border-borderline text-center space-y-4">
+            <span class="text-5xl block">🐕</span>
+            <h3 class="text-2xl font-extrabold text-ink">A healthier routine starts here.</h3>
+            <p class="text-sm text-slate max-w-md mx-auto">Add your pet's profile to start tracking vaccinations, weight checks, and medication reminders.</p>
+            <button onclick="openPetModal()" class="btn-pill px-6 py-3 rounded-full bg-emerald-deep text-alabaster text-sm font-semibold">Create Pet Profile →</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!pets.some(p => p.id === activePetId)) {
+        activePetId = pets[0].id;
+      }
+
+      listEl.innerHTML = pets.map(pet => {
+        const isSelected = pet.id === activePetId;
+        return `
+          <button onclick="selectPet('${pet.id}')" class="w-full p-3.5 rounded-2xl flex items-center gap-3 text-left transition-all ${isSelected ? 'bg-ink text-alabaster shadow-xs' : 'bg-alabaster hover:bg-sand/60 text-ink border border-borderline'}">
+            <span class="w-10 h-10 rounded-xl ${isSelected ? 'bg-emerald-deep' : 'bg-cream'} flex items-center justify-center text-xl shrink-0">${pet.emoji}</span>
+            <div class="min-w-0 flex-1">
+              <strong class="block text-sm font-bold truncate">${pet.name}</strong>
+              <span class="block text-xs ${isSelected ? 'text-alabaster/75' : 'text-slate'} truncate">${pet.species}${pet.breed ? ' · ' + pet.breed : ''}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activePet = pets.find(p => p.id === activePetId);
+      const records = activePet.records || [];
+
+      workspaceEl.innerHTML = `
+        <div class="bg-alabaster rounded-4xl border border-borderline p-6 sm:p-8 shadow-soft space-y-6">
+          <!-- Pet Profile Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-borderline">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-3xl bg-emerald-mint text-3xl flex items-center justify-center shrink-0">${activePet.emoji}</div>
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h2 class="text-2xl font-extrabold text-ink">${activePet.name}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cream border border-borderline text-xs font-bold text-slate">${activePet.species}</span>
+                </div>
+                <p class="text-sm text-slate mt-0.5">
+                  ${activePet.breed || 'Mixed Breed'} ${activePet.weight ? `· Current Weight: <strong>${activePet.weight} kg</strong>` : ''}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openModal('record-modal')" class="btn-pill px-5 py-2.5 rounded-full bg-emerald-deep hover:bg-emerald-hover text-alabaster text-xs sm:text-sm font-semibold">
+                ＋ Log Health Note
+              </button>
+              <button onclick="deletePet('${activePet.id}')" title="Remove profile" class="px-3.5 py-2.5 rounded-full bg-cream hover:bg-coral-soft text-slate hover:text-coral text-xs font-bold border border-borderline transition-colors">
+                Remove
+              </button>
+            </div>
+          </div>
+
+          <!-- Health Records List -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate mb-4">Wellness & Vaccination Timeline (${records.length})</h3>
+            ${records.length === 0 ? `
+              <div class="p-8 rounded-3xl bg-cream/70 border border-borderline text-center">
+                <p class="text-sm text-slate">No health notes logged for ${activePet.name} yet. Click <strong>"Log Health Note"</strong> above to add one.</p>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${records.map(rec => `
+                  <div class="p-4 rounded-3xl bg-cream/75 border border-borderline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-mint text-emerald-deep text-[11px] font-bold uppercase">${rec.type}</span>
+                        <span class="text-xs text-slate">Logged: ${rec.date}</span>
+                      </div>
+                      <p class="text-sm font-bold text-ink">${rec.details}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      ${rec.due ? `<span class="px-3 py-1 rounded-full bg-marigold-soft text-ink text-xs font-bold">Next Due: ${rec.due}</span>` : ''}
+                      <button onclick="deleteRecord('${rec.id}')" aria-label="Delete note" class="text-xs text-slate hover:text-coral font-bold">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPet(id) {
+      activePetId = id;
+      renderTracker();
+    }
+
+    function openPetModal() {
+      document.getElementById('pet-name-input').value = '';
+      document.getElementById('pet-breed-input').value = '';
+      document.getElementById('pet-weight-input').value = '';
+      openModal('pet-modal');
+    }
+
+    function savePetProfile(e) {
+      e.preventDefault();
+      const newPet = {
+        id: 'pet-' + Date.now(),
+        name: document.getElementById('pet-name-input').value.trim(),
+        species: document.getElementById('pet-species-input').value,
+        emoji: document.getElementById('pet-emoji-input').value,
+        breed: document.getElementById('pet-breed-input').value.trim(),
+        weight: document.getElementById('pet-weight-input').value,
+        records: []
+      };
+      pets.push(newPet);
+      activePetId = newPet.id;
+      localStorage.setItem('pawpal_pets', JSON.stringify(pets));
+      closeModal('pet-modal');
+      renderTracker();
+      showToast(`Created profile for ${newPet.name}`);
+    }
+
+    function deletePet(id) {
+      pets = pets.filter(p => p.id !== id);
+      localStorage.setItem('pawpal_pets', JSON.stringify(pets));
+      renderTracker();
+      showToast('Pet profile removed');
+    }
+
+    function saveHealthRecord(e) {
+      e.preventDefault();
+      const pet = pets.find(p => p.id === activePetId);
+      if (!pet) return;
+      pet.records.unshift({
+        id: 'rec-' + Date.now(),
+        type: document.getElementById('record-type-input').value,
+        details: document.getElementById('record-details-input').value.trim(),
+        date: document.getElementById('record-date-input').value,
+        due: document.getElementById('record-due-input').value
+      });
+      localStorage.setItem('pawpal_pets', JSON.stringify(pets));
+      document.getElementById('record-details-input').value = '';
+      document.getElementById('record-due-input').value = '';
+      closeModal('record-modal');
+      renderTracker();
+      showToast('Health record saved');
+    }
+
+    function deleteRecord(recId) {
+      const pet = pets.find(p => p.id === activePetId);
+      if (!pet) return;
+      pet.records = pet.records.filter(r => r.id !== recId);
+      localStorage.setItem('pawpal_pets', JSON.stringify(pets));
+      renderTracker();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. SHARED MODAL, FORM & TOAST HELPERS
+    // -----------------------------------------------------------------------
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-pill');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2600);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('contact-feedback');
+      fb.textContent = '✓ Thank you! Our team received your message.';
+      fb.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('newsletter-feedback');
+      fb.textContent = '✓ Welcome to the pack! Check your inbox for your 10% code.';
+      fb.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Account sign up and log in
+    function setAuthMode(mode) {
+      const signup = mode === 'signup';
+      document.getElementById('auth-signup-form').classList.toggle('hidden', !signup);
+      document.getElementById('auth-login-form').classList.toggle('hidden', signup);
+      document.getElementById('auth-tab-signup').className = signup ? 'flex-1 py-3 rounded-full text-sm font-bold bg-emerald-deep text-alabaster transition-all' : 'flex-1 py-3 rounded-full text-sm font-bold text-slate hover:text-ink transition-all';
+      document.getElementById('auth-tab-login').className = !signup ? 'flex-1 py-3 rounded-full text-sm font-bold bg-emerald-deep text-alabaster transition-all' : 'flex-1 py-3 rounded-full text-sm font-bold text-slate hover:text-ink transition-all';
+      document.getElementById('auth-feedback').classList.add('hidden');
+    }
+
+    function getAccounts() {
+      try { return JSON.parse(localStorage.getItem('pawpal_accounts') || '[]'); }
+      catch (error) { return []; }
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      const accounts = getAccounts();
+      const feedback = document.getElementById('auth-feedback');
+      if (accounts.some(account => account.email === email)) {
+        feedback.textContent = 'An account with this email already exists. Please log in instead.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      accounts.push({ name, email, password });
+      localStorage.setItem('pawpal_accounts', JSON.stringify(accounts));
+      localStorage.setItem('pawpal_demo_session', JSON.stringify({ name, email }));
+      e.target.reset();
+      feedback.textContent = `Welcome to PawPal, ${name}! Your account has been created successfully.`;
+      feedback.classList.remove('hidden');
+    }
+
+    function handleLogIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const account = getAccounts().find(item => item.email === email && item.password === password);
+      const feedback = document.getElementById('auth-feedback');
+      if (!account) {
+        feedback.textContent = 'We could not find a matching account. Check your details or create an account first.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      localStorage.setItem('pawpal_demo_session', JSON.stringify({ name: account.name, email: account.email }));
+      e.target.reset();
+      feedback.textContent = `Welcome back, ${account.name}! You are now logged in on this browser.`;
+      feedback.classList.remove('hidden');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderShopViews('all');
+      renderVets(VET_DIRECTORY);
+      renderServices('all');
+      renderTracker();
+      saveAndRenderCart();
+      initRevealObserver();
+
+      // Default today's date in health record modal
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('record-date-input');
+      if (dateInput) dateInput.value = today;
+
+      // Passive scroll listener for silky parallax
+      window.addEventListener('scroll', () => {
+        window.requestAnimationFrame(updateParallax);
+      }, { passive: true });
+    });
+  </script>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('snow'), x = c.getContext('2d');
+      let w, h, flakes = [];
+      function size() {
+        w = c.width = innerWidth; h = c.height = innerHeight;
+        const n = Math.min(140, Math.round(w * h / 12000));
+        flakes = Array.from({ length: n }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.3,
+          d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.3
+        }));
+      }
+      function tick() {
+        x.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.4;
+          if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+          x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          x.fillStyle = `rgba(235, 245, 240, ${f.o})`; x.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      addEventListener('resize', size); size(); tick();
+    })();
+  </script>
+</body>
+</html>
